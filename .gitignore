@@ -1,0 +1,47 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend - Next.js
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and editors
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Database
+*.db
+*.sqlite3
+*.sqlite
+*.dump
+
+# Business data
+backups/
+private_data/
+
+# Testing
+coverage/
+playwright-report/
+test-results/
+
+# Operating system
+.DS_Store
+Thumbs.dbGet-Content .gitignore
