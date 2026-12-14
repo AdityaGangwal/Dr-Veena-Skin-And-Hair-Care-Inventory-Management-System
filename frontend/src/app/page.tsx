@@ -1,3 +1,5 @@
+import BackendStatus from "@/components/shared/backend-status";
+
 export default function Home() {
   const modules = ["Inventory", "Sales", "Finance"];
 
@@ -30,10 +32,7 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#EDF1EB] px-4 py-2 text-sm text-[#173D32]">
-          <span className="h-2 w-2 rounded-full bg-green-600" />
-          Frontend initialized
-        </div>
+        <BackendStatus />
 
         <p className="mt-6 text-xs text-[#66736B]">
           Version 0.1.0 | Development Build
