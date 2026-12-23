@@ -45,3 +45,8 @@ test-results/
 # Operating system
 .DS_Store
 Thumbs.dbGet-Content .gitignore
+
+# Frontend testing artifacts
+coverage/
+playwright-report/
+test-results/
