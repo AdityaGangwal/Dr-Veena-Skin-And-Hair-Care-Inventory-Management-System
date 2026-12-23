@@ -6,6 +6,7 @@ from sqlalchemy.engine import make_url
 from alembic import context
 
 from app.core.config import get_settings
+from app.db import models  # noqa: F401
 from app.db.base import Base
 
 

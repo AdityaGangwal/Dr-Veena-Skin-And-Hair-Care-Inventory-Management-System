@@ -1,0 +1,1 @@
+"""Administrative CLI for Veena Business OS."""

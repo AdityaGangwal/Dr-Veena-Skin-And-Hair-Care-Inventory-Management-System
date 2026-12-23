@@ -1,5 +1,25 @@
-import logging
+from fastapi.exceptions import RequestValidationError
 
+from app.modules.auth.router import (
+    router as auth_router,
+)
+
+from app.modules.auth.runtime import lifespan
+
+from app.modules.auth.middleware import (
+    AuthSecurityMiddleware,
+)
+
+from app.modules.auth.error_handlers import (
+    safe_validation_error_handler,
+)
+import logging
+from fastapi.exceptions import RequestValidationError
+
+from app.modules.auth.router import router as auth_router
+from app.modules.auth.runtime import lifespan
+from app.modules.auth.middleware import AuthSecurityMiddleware
+from app.modules.auth.error_handlers import safe_validation_error_handler
 from fastapi import FastAPI, Response, status
 from pydantic import BaseModel
 from sqlalchemy import text
@@ -36,7 +56,18 @@ app = FastAPI(
         "business management system."
     ),
     version=settings.APP_VERSION,
+    lifespan=lifespan,    
 )
+
+app.add_middleware(AuthSecurityMiddleware)
+
+app.add_exception_handler(
+    RequestValidationError,
+    safe_validation_error_handler,
+)
+
+app.include_router(auth_router)
+
 
 
 @app.get("/", response_model=RootResponse, tags=["System"])
