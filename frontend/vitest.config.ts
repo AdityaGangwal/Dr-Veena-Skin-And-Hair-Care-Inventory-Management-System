@@ -1,8 +1,11 @@
 import { defineConfig } from "vitest/config";
 import { fileURLToPath } from "node:url";
+import react from "@vitejs/plugin-react";
 
 export default defineConfig({
-  resolve: {
+  plugins: [react()],
+  
+    resolve: {
     alias: {
       "@": fileURLToPath(
         new URL("./src", import.meta.url),
@@ -20,6 +23,8 @@ export default defineConfig({
     },
 
     globals: false,
+
+    setupFiles: ["./tests/setup.ts"],
 
     include: [
       "tests/**/*.test.ts",
@@ -42,8 +47,11 @@ export default defineConfig({
       reportsDirectory: "./coverage",
 
       include: [
-        "src/lib/api/**/*.ts",
-      ],
+  "src/lib/api/**/*.ts",
+  "src/contexts/auth-context.ts",
+  "src/contexts/auth-provider.tsx",
+  "src/hooks/use-auth.ts",
+],
 
       exclude: [
         "**/*.test.ts",
@@ -56,6 +64,7 @@ export default defineConfig({
         functions: 95,
         lines: 95,
         },
+
     },
   },
 });
