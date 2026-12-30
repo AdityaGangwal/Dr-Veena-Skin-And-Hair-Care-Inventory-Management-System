@@ -1,11 +1,12 @@
+
 import { defineConfig } from "vitest/config";
 import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  
-    resolve: {
+
+  resolve: {
     alias: {
       "@": fileURLToPath(
         new URL("./src", import.meta.url),
@@ -47,28 +48,45 @@ export default defineConfig({
       reportsDirectory: "./coverage",
 
       include: [
-  "src/lib/api/**/*.ts",
-  "src/contexts/auth-context.ts",
-  "src/contexts/auth-provider.tsx",
-  "src/hooks/use-auth.ts",
-  "src/lib/utils/**/*.ts",
-  "src/components/ui/**/*.tsx",
-],
+        // API communication
+        "src/lib/api/**/*.ts",
+
+        // Authentication state management
+        "src/contexts/auth-context.ts",
+        "src/contexts/auth-provider.tsx",
+
+        // Authentication hooks
+        "src/hooks/use-auth.ts",
+
+        // Shared utilities
+        "src/lib/utils/**/*.ts",
+
+        // Reusable UI components
+        "src/components/ui/**/*.tsx",
+
+        // Input validation
+        "src/lib/validation/**/*.ts",
+
+        // Authentication interfaces
+        "src/components/auth/login-form.tsx",
+        "src/components/auth/auth-guard.tsx",
+
+        // Protected workspace
+        "src/components/dashboard/dashboard-view.tsx",
+      ],
 
       exclude: [
         "**/*.test.ts",
         "**/*.test.tsx",
         "**/*.d.ts",
       ],
-        thresholds: {
+
+      thresholds: {
         statements: 95,
         branches: 95,
         functions: 95,
         lines: 95,
-        },
-
+      },
     },
   },
 });
-
-

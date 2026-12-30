@@ -1,6 +1,9 @@
-import { AuthProvider } from "@/contexts/auth-provider";
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+
+import { AuthProvider } from "@/contexts/auth-provider";
+
 import "./globals.css";
 
 const geistSans = Geist({
@@ -19,16 +22,19 @@ export const metadata: Metadata = {
     "Business management platform for Dr. Veena's Skin & Hair Care.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-      <AuthProvider>
-      {children}
-      </AuthProvider></body>
-      </html>
+      <body className="flex min-h-full flex-col">
+        <AuthProvider>
+          {children}
+        </AuthProvider>
+      </body>
+    </html>
   );
 }

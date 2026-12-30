@@ -1,26 +1,238 @@
+
 @import "tailwindcss";
 
+/* ========================================
+   VEENA BUSINESS OS
+   Global Design System
+   ======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  /* Brand palette */
+  --brand-forest-deep: #102e26;
+  --brand-forest: #173d32;
+  --brand-forest-light: #285548;
+  --brand-sage: #91aa95;
+  --brand-gold: #c4a46b;
+  --brand-gold-light: #d5bd89;
+
+  /* Surface colours */
+  --surface-canvas: #f4f2ec;
+  --surface-ivory: #f8f5ed;
+  --surface-white: #ffffff;
+  --surface-muted: #e9eee7;
+
+  /* Text colours */
+  --text-primary: #242424;
+  --text-secondary: #66736b;
+  --text-brand: #173d32;
+  --text-on-brand: #ffffff;
+
+  /* Borders */
+  --border-default: #e2e7e2;
+  --border-input: #849187;
+  --border-strong: #66736b;
+
+  /* Semantic colours */
+  --status-success: #166534;
+  --status-success-bg: #dcfce7;
+
+  --status-warning: #92400e;
+  --status-warning-bg: #fef3c7;
+
+  --status-error: #b91c1c;
+  --status-error-bg: #fef2f2;
+
+  --status-info: #1d4ed8;
+  --status-info-bg: #eff6ff;
+
+  /* Accessibility */
+  --focus-ring: #285548;
+
+  /* Typography */
+  --type-brand: Georgia, "Times New Roman", serif;
+
+  /* Border radius */
+  --corner-sm: 6px;
+  --corner-md: 10px;
+  --corner-lg: 16px;
+  --corner-xl: 24px;
+
+  /* Elevation */
+  --elevation-sm: 0 1px 3px rgb(16 46 38 / 5%);
+  --elevation-md: 0 4px 16px rgb(16 46 38 / 7%);
+  --elevation-lg: 0 12px 40px rgb(16 46 38 / 10%);
+
+  /* Motion */
+  --motion-fast: 120ms;
+  --motion-normal: 200ms;
+  --motion-slow: 300ms;
+
+  /* Application defaults */
+  --background: var(--surface-canvas);
+  --foreground: var(--text-primary);
 }
+
+/* ========================================
+   TAILWIND CSS V4 THEME TOKENS
+   ======================================== */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  /* Brand */
+  --color-primary: var(--brand-forest);
+  --color-primary-dark: var(--brand-forest-deep);
+  --color-primary-hover: var(--brand-forest-light);
+  --color-sage: var(--brand-sage);
+  --color-gold: var(--brand-gold);
+  --color-gold-light: var(--brand-gold-light);
+
+  /* Surfaces */
+  --color-canvas: var(--surface-canvas);
+  --color-ivory: var(--surface-ivory);
+  --color-surface: var(--surface-white);
+  --color-muted: var(--surface-muted);
+
+  /* Text */
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-brand: var(--text-brand);
+  --color-on-brand: var(--text-on-brand);
+
+  /* Borders */
+  --color-border: var(--border-default);
+  --color-input-border: var(--border-input);
+  --color-border-strong: var(--border-strong);
+
+  /* Semantic states */
+  --color-success: var(--status-success);
+  --color-success-soft: var(--status-success-bg);
+
+  --color-warning: var(--status-warning);
+  --color-warning-soft: var(--status-warning-bg);
+
+  --color-error: var(--status-error);
+  --color-error-soft: var(--status-error-bg);
+
+  --color-info: var(--status-info);
+  --color-info-soft: var(--status-info-bg);
+
+  /* Accessibility */
+  --color-focus: var(--focus-ring);
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans, Arial, sans-serif);
+  --font-mono: var(--font-geist-mono, monospace);
+  --font-brand: var(--type-brand);
+
+  /* Border radius */
+  --radius-ui-sm: var(--corner-sm);
+  --radius-ui-md: var(--corner-md);
+  --radius-ui-lg: var(--corner-lg);
+  --radius-ui-xl: var(--corner-xl);
+
+  /* Shadows */
+  --shadow-ui-sm: var(--elevation-sm);
+  --shadow-ui-md: var(--elevation-md);
+  --shadow-ui-lg: var(--elevation-lg);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ========================================
+   BASE STYLES
+   ======================================== */
+
+@layer base {
+  html {
+    min-height: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    margin: 0;
+
+    background: var(--background);
+    color: var(--foreground);
+
+    font-family: var(--font-geist-sans, Arial, sans-serif);
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    background: var(--brand-sage);
+    color: var(--brand-forest-deep);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  .on-brand :focus-visible {
+    outline-color: var(--brand-gold-light);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ========================================
+   CUSTOM BRAND UTILITIES
+   ======================================== */
+
+@utility brand-gradient {
+  background: linear-gradient(
+    145deg,
+    var(--brand-forest-deep) 0%,
+    var(--brand-forest) 50%,
+    var(--brand-forest-light) 100%
+  );
+}
+
+@utility brand-heading {
+  font-family: var(--type-brand);
+  letter-spacing: -0.025em;
+}
+
+@utility transition-ui {
+  transition-property:
+    color,
+    background-color,
+    border-color,
+    box-shadow,
+    opacity;
+
+  transition-duration: var(--motion-normal);
+  transition-timing-function: ease;
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
