@@ -51,6 +51,8 @@ export default defineConfig({
   "src/contexts/auth-context.ts",
   "src/contexts/auth-provider.tsx",
   "src/hooks/use-auth.ts",
+  "src/lib/utils/**/*.ts",
+  "src/components/ui/**/*.tsx",
 ],
 
       exclude: [
